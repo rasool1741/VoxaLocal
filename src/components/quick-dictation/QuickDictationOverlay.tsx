@@ -509,15 +509,13 @@ export const QuickDictationOverlay: React.FC = () => {
     };
   }, [audioLevel.db, audioLevel.rms, isRecording, waveTick]);
 
-  const wordCount = transcriptText.trim().length > 0 ? transcriptText.trim().split(/\s+/).length : 0;
-
   return (
     <div
-      className="w-screen h-screen p-1.5 select-none overflow-hidden flex items-center justify-center bg-transparent"
+      className="w-screen h-screen p-1.5 select-none overflow-hidden flex items-stretch justify-stretch bg-transparent"
       dir={language === 'fa' ? 'rtl' : 'ltr'}
     >
-      {/* Low-transparency Dark Frosted Glass Modal matching unified VoxaLocal cyan/blue theme */}
-      <div className="w-full max-w-[548px] h-[328px] bg-[#111217]/[0.95] backdrop-blur-2xl border border-white/[0.12] rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)] flex flex-col justify-between relative overflow-hidden text-slate-100 font-sans">
+      {/* Compact Dark Frosted Glass Panel matching unified VoxaLocal cyan/blue theme */}
+      <div className="w-full h-full bg-[#111217]/[0.96] backdrop-blur-2xl border border-white/[0.12] rounded-2xl shadow-[0_14px_34px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)] flex flex-col justify-between relative overflow-hidden text-slate-100 font-sans">
         {/* Subtle cyan specular top accent */}
         <div className="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/55 to-transparent pointer-events-none" />
 
@@ -525,7 +523,7 @@ export const QuickDictationOverlay: React.FC = () => {
         <div
           data-tauri-drag-region
           dir="ltr"
-          className="h-8 px-3.5 bg-white/[0.03] border-b border-white/[0.07] flex items-center justify-between shrink-0"
+          className="h-7 px-3 bg-white/[0.03] border-b border-white/[0.07] flex items-center justify-between shrink-0"
         >
           <div data-tauri-drag-region className="flex items-center space-x-2">
             <div className="w-4 h-4 rounded-full bg-cyan-500/15 border border-cyan-400/35 flex items-center justify-center pointer-events-none">
@@ -541,7 +539,7 @@ export const QuickDictationOverlay: React.FC = () => {
                 <path d="M2 12h2M6 8v8M10 5v14M14 9v6M18 11v2M22 12h-2" />
               </svg>
             </div>
-            <span data-tauri-drag-region className="text-[11px] font-semibold text-slate-200 tracking-wide">
+            <span data-tauri-drag-region className="text-[10.5px] font-semibold text-slate-200 tracking-wide">
               VoxaLocal Dictate
             </span>
             <span
@@ -564,7 +562,7 @@ export const QuickDictationOverlay: React.FC = () => {
               className="p-0.5 rounded text-slate-400 hover:text-slate-100 hover:bg-white/[0.08] transition-colors cursor-pointer"
               title="Esc"
             >
-              <X className="w-3.5 h-3.5" />
+              <X className="w-3 h-3" />
             </button>
           </div>
         </div>
@@ -600,10 +598,10 @@ export const QuickDictationOverlay: React.FC = () => {
           </div>
         ) : (
           /* ================= MAIN INTERACTIVE VIEW ================= */
-          <div className="flex flex-col flex-1 min-h-0 px-4 pt-2.5 pb-3 justify-between">
+          <div className="flex flex-col flex-1 min-h-0 px-3 pt-1.5 pb-2 justify-between">
             {/* 2. Centered Recording Status + Glowing Cyan/Blue Circular Waveform */}
             <div className="flex flex-col items-center shrink-0">
-              <div className="flex items-center gap-1.5 text-[11px] font-medium mb-1">
+              <div className="flex items-center gap-1.5 text-[10.5px] font-medium mb-0.5">
                 <span className="relative flex h-2 w-2">
                   {isRecording && (
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
@@ -628,16 +626,16 @@ export const QuickDictationOverlay: React.FC = () => {
               </div>
 
               {/* Center Luminous Blue/Cyan Ring + Smooth SVG Wave */}
-              <div className="relative w-full h-[68px] flex items-center justify-center overflow-hidden">
+              <div className="relative w-full h-[44px] flex items-center justify-center overflow-hidden">
                 {/* Ambient cyan/blue radial glow */}
                 <div
-                  className={`absolute w-24 h-24 rounded-full blur-xl pointer-events-none transition-opacity duration-300 ${
+                  className={`absolute w-16 h-16 rounded-full blur-xl pointer-events-none transition-opacity duration-300 ${
                     isRecording ? 'bg-cyan-500/25 opacity-100' : 'bg-emerald-500/15 opacity-50'
                   }`}
                 />
                 {/* Crisp outer circle */}
                 <div
-                  className={`absolute w-16 h-16 rounded-full border pointer-events-none transition-all duration-300 ${
+                  className={`absolute w-10 h-10 rounded-full border pointer-events-none transition-all duration-300 ${
                     isRecording
                       ? 'border-cyan-400/50 shadow-[0_0_24px_rgba(6,182,212,0.45),inset_0_0_14px_rgba(6,182,212,0.2)]'
                       : 'border-white/15 shadow-none'
@@ -685,7 +683,7 @@ export const QuickDictationOverlay: React.FC = () => {
             </div>
 
             {/* 3. Clean Editable Transcript Area */}
-            <div className="relative flex-1 min-h-0 my-1 flex flex-col">
+            <div className="relative flex-1 min-h-0 my-0.5 flex flex-col">
               {(isTranscribingOnline || isRefiningGemini) && (
                 <div className="mb-1 flex items-center justify-center gap-1.5 text-[10px] font-medium text-emerald-300 bg-emerald-500/10 border border-emerald-400/25 rounded-lg py-0.5 px-2 shrink-0">
                   <Loader2 className="w-3 h-3 animate-spin" />
@@ -707,7 +705,7 @@ export const QuickDictationOverlay: React.FC = () => {
                 }}
                 onFocus={() => setIsUserEditing(true)}
                 dir="auto"
-                className="w-full flex-1 px-2.5 py-1.5 rounded-xl bg-transparent border border-transparent hover:border-white/[0.06] focus:bg-white/[0.02] focus:border-cyan-400/45 text-slate-100 text-[13.5px] leading-relaxed resize-none font-sans select-text focus:outline-none transition-colors"
+                className="w-full flex-1 px-2 py-1 rounded-xl bg-transparent border border-transparent hover:border-white/[0.06] focus:bg-white/[0.02] focus:border-cyan-400/45 text-slate-100 text-xs leading-snug resize-none font-sans select-text focus:outline-none transition-colors"
                 placeholder={
                   execMode === 'online'
                     ? language === 'fa'
@@ -721,12 +719,12 @@ export const QuickDictationOverlay: React.FC = () => {
             </div>
 
             {/* 4. Bottom Centered Floating Frosted Pill Controls */}
-            <div className="flex items-center justify-center pt-1 shrink-0 relative">
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#181922]/95 border border-white/[0.12] shadow-[0_8px_24px_rgba(0,0,0,0.65)]">
+            <div className="flex items-center justify-center pt-0.5 shrink-0 relative">
+              <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#181922]/95 border border-white/[0.12] shadow-[0_8px_24px_rgba(0,0,0,0.65)]">
                 {/* Glowing Blue/Cyan Mic / Record Toggle */}
                 <button
                   onClick={isRecording ? handleStop : handleRecordAgain}
-                  className={`w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                  className={`w-6 h-6 rounded-full flex items-center justify-center transition-all cursor-pointer ${
                     isRecording
                       ? 'bg-gradient-to-tr from-sky-600 to-cyan-400 text-slate-950 shadow-[0_0_16px_rgba(6,182,212,0.7)]'
                       : 'bg-white/[0.08] hover:bg-cyan-500/25 text-cyan-300 border border-cyan-400/30'
@@ -741,24 +739,24 @@ export const QuickDictationOverlay: React.FC = () => {
                         : 'Record Again'
                   }
                 >
-                  {isRecording ? <Mic className="w-3.5 h-3.5" /> : <RotateCcw className="w-3.5 h-3.5" />}
+                  {isRecording ? <Mic className="w-3 h-3" /> : <RotateCcw className="w-3 h-3" />}
                 </button>
 
                 {/* Pause / Stop */}
                 {isRecording && (
                   <button
                     onClick={handleStop}
-                    className="w-7 h-7 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
+                    className="w-6 h-6 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
                     title={language === 'fa' ? 'توقف ضبط' : 'Pause / Stop'}
                   >
-                    <Pause className="w-3.5 h-3.5 fill-current" />
+                    <Pause className="w-3 h-3 fill-current" />
                   </button>
                 )}
 
                 <div className="w-[1px] h-4 bg-white/[0.1] mx-0.5" />
 
                 {/* Language indicator */}
-                <span className="px-2 py-0.5 text-[10px] font-mono font-semibold text-slate-300 tracking-wider">
+                <span className="px-1.5 py-0.5 text-[9.5px] font-mono font-semibold text-slate-300 tracking-wider">
                   {language === 'fa' ? 'FA/EN' : 'EN/FA'}
                 </span>
 
@@ -767,7 +765,7 @@ export const QuickDictationOverlay: React.FC = () => {
                   rawTranscriptBeforeAi !== null && !isRefiningGemini ? (
                     <button
                       onClick={handleUndoGemini}
-                      className="flex items-center gap-1 px-2 py-1 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 text-[11px] font-semibold transition-all cursor-pointer"
+                      className="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 text-[10px] font-semibold transition-all cursor-pointer"
                       title={t('geminiUndoRaw')}
                     >
                       <Undo2 className="w-3 h-3" />
@@ -777,7 +775,7 @@ export const QuickDictationOverlay: React.FC = () => {
                     <button
                       onClick={() => handleRefineWithGemini()}
                       disabled={!transcriptText.trim() || isRefiningGemini}
-                      className="flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/30 text-emerald-200 text-[11px] font-semibold transition-all cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
+                      className="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/30 text-emerald-200 text-[10px] font-semibold transition-all cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
                       title={t('geminiRefineAction')}
                     >
                       {isRefiningGemini ? (
@@ -793,7 +791,7 @@ export const QuickDictationOverlay: React.FC = () => {
                 <button
                   onClick={handleCopy}
                   disabled={!transcriptText.trim()}
-                  className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
+                  className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-semibold transition-all cursor-pointer ${
                     copied
                       ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
                       : 'bg-white/[0.06] hover:bg-white/[0.14] text-slate-200 disabled:opacity-35 disabled:cursor-not-allowed'
@@ -811,7 +809,7 @@ export const QuickDictationOverlay: React.FC = () => {
                   <button
                     onClick={handlePaste}
                     disabled={!transcriptText.trim()}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/30 text-cyan-200 text-[11px] font-semibold transition-all cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
+                    className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/30 text-cyan-200 text-[10.5px] font-semibold transition-all cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
                     title="Ctrl+Enter"
                   >
                     <ClipboardPaste className="w-3 h-3" />
@@ -822,19 +820,13 @@ export const QuickDictationOverlay: React.FC = () => {
                 {/* Close Esc */}
                 <button
                   onClick={handleCancel}
-                  className="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:text-rose-300 hover:bg-rose-500/15 transition-colors cursor-pointer"
+                  className="w-6 h-6 rounded-full flex items-center justify-center text-slate-400 hover:text-rose-300 hover:bg-rose-500/15 transition-colors cursor-pointer"
                   title="Esc"
                 >
-                  <X className="w-3.5 h-3.5" />
+                  <X className="w-3 h-3" />
                 </button>
               </div>
 
-              {/* Word count pill aligned quietly on the end */}
-              {!isRecording && wordCount > 0 && (
-                <span className="absolute end-0 text-[10px] font-mono text-slate-400 bg-white/[0.04] px-2 py-0.5 rounded-full border border-white/[0.06]">
-                  {wordCount} {language === 'fa' ? 'کلمه' : 'w'}
-                </span>
-              )}
             </div>
           </div>
         )}

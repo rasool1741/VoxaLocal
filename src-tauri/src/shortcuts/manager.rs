@@ -350,7 +350,7 @@ impl ShortcutManager {
         // 6. Modal overlay centered at bottom of active desktop monitor and shown on main thread
         let app_ui = app.clone();
         let _ = app.run_on_main_thread(move || {
-            OverlayManager::center_on_active_monitor(&app_ui);
+            OverlayManager::position_beside_icon(&app_ui);
             let _ = OverlayManager::show(&app_ui, true);
         });
 
@@ -395,7 +395,7 @@ impl ShortcutManager {
 
         // Keep overlay shown and focused so the user can inspect, edit, and copy the text.
         // Voice Activation intentionally remains paused while PttState::Result is active.
-        OverlayManager::center_on_active_monitor(app);
+        OverlayManager::position_beside_icon(app);
         let _ = OverlayManager::show(app, false);
         if !is_online {
             let _ = app.emit("quick-dictation://finalized", ());

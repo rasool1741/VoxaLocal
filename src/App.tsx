@@ -16,6 +16,7 @@ import { FileTranscription } from './components/FileTranscription';
 import { HistoryView } from './components/HistoryView';
 import { AboutView } from './components/about/AboutView';
 import { QuickDictationOverlay } from './components/quick-dictation/QuickDictationOverlay';
+import { DictationIcon } from './components/quick-dictation/DictationIcon';
 import { MobileDictationSheet } from './components/mobile/MobileDictationSheet';
 import { MobileBottomNav, MobileDrawer } from './components/mobile/MobileNavigation';
 import { TitleBar } from './components/TitleBar';
@@ -267,18 +268,19 @@ const MainApp: React.FC = () => {
 
 export const App: React.FC = () => {
   const isOverlay = window.location.search.includes('window=quick-dictation');
+  const isDictationIcon = window.location.search.includes('window=dictation-icon');
 
   useEffect(() => {
-    if (isOverlay) {
+    if (isOverlay || isDictationIcon) {
       document.body.style.backgroundColor = 'transparent';
       document.documentElement.style.backgroundColor = 'transparent';
     }
-  }, [isOverlay]);
+  }, [isOverlay, isDictationIcon]);
 
   return (
     <ThemeProvider>
       <LanguageProvider>
-        {isOverlay ? <QuickDictationOverlay /> : <MainApp />}
+        {isDictationIcon ? <DictationIcon /> : isOverlay ? <QuickDictationOverlay /> : <MainApp />}
       </LanguageProvider>
     </ThemeProvider>
   );

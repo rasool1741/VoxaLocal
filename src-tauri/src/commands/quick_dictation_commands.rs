@@ -3,6 +3,7 @@ mod desktop_impl {
     use crate::shortcuts::manager::{QuickDictationSettings, ShortcutManager};
     use crate::shortcuts::state_machine::PttState;
     use crate::storage::SettingsRepository;
+    use crate::system::foreground_window::restore_saved_foreground_window;
     use crate::system::paste::paste_text_to_active_app;
     use std::sync::Arc;
     use tauri::{AppHandle, Manager, State};
@@ -38,6 +39,21 @@ mod desktop_impl {
     ) -> Result<(), String> {
         shortcut_mgr.dismiss_overlay(&app);
         paste_text_to_active_app(&text)
+    }
+
+    /// Desktop icon click handler: first click starts recording, second click stops it.
+    #[tauri::command]
+    pub fn toggle_dictation_from_icon(
+        app: AppHandle,
+        shortcut_mgr: State<'_, Arc<ShortcutManager>>,
+    ) -> Result<PttState, String> {
+        shortcut_mgr.trigger_start(&app);
+        let state = shortcut_mgr.state();
+        // Clicking the icon briefly focuses it; hand keyboard focus back to the app
+        // the user was working in so they can keep typing and receive the pasted text.
+        let _ = restore_saved_foreground_window();
+        log::info!("Dictation toggled from desktop icon, state={:?}", state);
+        Ok(state)
     }
 
     #[tauri::command]
@@ -145,6 +161,11 @@ mod mobile_stub {
     #[tauri::command]
     pub fn trigger_quick_dictation_paste(_text: String) -> Result<(), String> {
         Ok(())
+    }
+
+    #[tauri::command]
+    pub fn toggle_dictation_from_icon() -> Result<String, String> {
+        Ok("idle".to_string())
     }
 
     #[tauri::command]

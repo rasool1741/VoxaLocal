@@ -224,6 +224,21 @@ pub fn run() {
                 app.manage(Arc::clone(&updater_state));
                 app.manage(Arc::clone(&gemini_state));
 
+                #[cfg(not(any(target_os = "android", target_os = "ios")))]
+                {
+                    // Persistent circular dictation icon on the desktop (bottom-right by default).
+                    if let Err(e) = crate::overlay::manager::OverlayManager::init_icon(&app.handle()) {
+                        log::warn!("Dictation icon startup warning: {e}");
+                    }
+
+                    // Remember the last external foreground window so clicking our own icon
+                    // still knows which application should receive the dictated text.
+                    std::thread::spawn(|| loop {
+                        crate::system::foreground_window::refresh_foreground_window();
+                        std::thread::sleep(std::time::Duration::from_millis(150));
+                    });
+                }
+
                 // Pre-load ASR models in RAM in background for zero-latency dictation
                 let asr_engine_preload = Arc::clone(&asr_engine);
                 std::thread::spawn(move || {
@@ -304,6 +319,7 @@ pub fn run() {
             update_voice_activation_settings,
             get_voice_activation_status,
             trigger_quick_dictation_paste,
+            toggle_dictation_from_icon,
             dismiss_quick_dictation,
             open_in_studio,
             get_quick_dictation_state,

@@ -2,7 +2,7 @@
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
   "description": "Capability for main and quick-dictation windows",
-  "windows": ["main", "quick-dictation"],
+  "windows": ["main", "quick-dictation", "dictation-icon"],
   "permissions": [
     "core:default",
     "core:window:allow-minimize",
@@ -12,6 +12,9 @@
     "core:window:allow-set-focus",
     "core:window:allow-unminimize",
     "core:window:allow-start-dragging",
+    "core:window:allow-set-position",
+    "core:window:allow-outer-position",
+    "core:window:allow-outer-size",
     "opener:default",
     "dialog:default",
     "fs:default"
