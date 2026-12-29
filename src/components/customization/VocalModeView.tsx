@@ -204,7 +204,7 @@ export const VocalModeView: React.FC = () => {
             onClick={() => handleSave('pushToTalk')}
             className={`p-5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-3 ${mode === 'pushToTalk'
               ? 'bg-cyan-500/10 border-cyan-500/40 shadow-lg shadow-cyan-500/10'
-              : 'bg-[#18191d] border-white/[0.08] hover:border-white/20'
+              : 'bg-ink-850 border-white/[0.08] hover:border-white/20'
               }`}
           >
             <div className="flex items-center justify-between">
@@ -223,7 +223,7 @@ export const VocalModeView: React.FC = () => {
             onClick={() => handleSave('toggle')}
             className={`p-5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between space-y-3 ${mode === 'toggle'
               ? 'bg-cyan-500/10 border-cyan-500/40 shadow-lg shadow-cyan-500/10'
-              : 'bg-[#18191d] border-white/[0.08] hover:border-white/20'
+              : 'bg-ink-850 border-white/[0.08] hover:border-white/20'
               }`}
           >
             <div className="flex items-center justify-between">
@@ -240,7 +240,7 @@ export const VocalModeView: React.FC = () => {
       </div>
 
       {/* VAD Sensitivity & Thresholds */}
-      <div className="bg-[#18191d] border border-white/[0.08] rounded-2xl p-6 shadow-xl space-y-6">
+      <div className="bg-ink-850 border border-white/[0.08] rounded-2xl p-6 shadow-xl space-y-6">
         <h3 className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
           {language === 'fa' ? 'حساسیت تشخیص فعالیت صوتی (Silero VAD v5)' : 'Silero VAD v5 Voice Detection'}
         </h3>
@@ -325,7 +325,7 @@ export const VocalModeView: React.FC = () => {
       </div>
 
       {/* Offline Voice Activation (Wake Word) */}
-      <div className="bg-[#18191d] border border-white/[0.08] rounded-2xl p-6 shadow-xl space-y-5">
+      <div className="bg-ink-850 border border-white/[0.08] rounded-2xl p-6 shadow-xl space-y-5">
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-1">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">

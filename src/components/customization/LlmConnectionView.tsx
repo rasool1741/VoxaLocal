@@ -205,7 +205,7 @@ export const LlmConnectionView: React.FC = () => {
       </div>
 
       {/* ================= GOOGLE GEMINI API CARD ================= */}
-      <div className="bg-[#18191d] border border-cyan-500/25 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+      <div className="bg-ink-850 border border-cyan-500/25 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
@@ -246,7 +246,7 @@ export const LlmConnectionView: React.FC = () => {
                 value={apiKeyInput}
                 onChange={(e) => setApiKeyInput(e.target.value)}
                 placeholder={t('geminiKeyPlaceholder')}
-                className="w-full bg-[#121316] border border-white/10 rounded-xl pl-3 pr-10 py-2.5 text-xs text-white font-mono focus:outline-none focus:border-cyan-500/50"
+                className="w-full bg-ink-900 border border-white/10 rounded-xl pl-3 pr-10 py-2.5 text-xs text-white font-mono focus:outline-none focus:border-cyan-500/50"
                 dir="ltr"
               />
               <button
@@ -290,16 +290,16 @@ export const LlmConnectionView: React.FC = () => {
             <select
               value={geminiPublic.model}
               onChange={(e) => setGeminiPublic({ ...geminiPublic, model: e.target.value })}
-              className="w-full bg-[#121316] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white font-mono focus:outline-none focus:border-cyan-500/50 cursor-pointer"
+              className="w-full bg-ink-900 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white font-mono focus:outline-none focus:border-cyan-500/50 cursor-pointer"
               dir="ltr"
             >
               {GEMINI_MODELS.map((m) => (
-                <option key={m.id} value={m.id} className="bg-[#121316] text-white">
+                <option key={m.id} value={m.id} className="bg-ink-900 text-white">
                   {m.label}
                 </option>
               ))}
               {!GEMINI_MODELS.some((m) => m.id === geminiPublic.model) && (
-                <option value={geminiPublic.model} className="bg-[#121316] text-white">
+                <option value={geminiPublic.model} className="bg-ink-900 text-white">
                   {geminiPublic.model} (Custom)
                 </option>
               )}
@@ -313,21 +313,21 @@ export const LlmConnectionView: React.FC = () => {
               onChange={(e) =>
                 setGeminiPublic({ ...geminiPublic, preset: e.target.value as GeminiPromptPreset })
               }
-              className="w-full bg-[#121316] border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500/50 cursor-pointer"
+              className="w-full bg-ink-900 border border-white/10 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500/50 cursor-pointer"
             >
-              <option value="grammar" className="bg-[#121316] text-white">
+              <option value="grammar" className="bg-ink-900 text-white">
                 {t('geminiPresetGrammar')}
               </option>
-              <option value="formal" className="bg-[#121316] text-white">
+              <option value="formal" className="bg-ink-900 text-white">
                 {t('geminiPresetFormal')}
               </option>
-              <option value="summarize" className="bg-[#121316] text-white">
+              <option value="summarize" className="bg-ink-900 text-white">
                 {t('geminiPresetSummarize')}
               </option>
-              <option value="translate_fa_en" className="bg-[#121316] text-white">
+              <option value="translate_fa_en" className="bg-ink-900 text-white">
                 {t('geminiPresetTranslate')}
               </option>
-              <option value="custom" className="bg-[#121316] text-white">
+              <option value="custom" className="bg-ink-900 text-white">
                 {t('geminiPresetCustom')}
               </option>
             </select>
@@ -343,7 +343,7 @@ export const LlmConnectionView: React.FC = () => {
               value={geminiPublic.customPrompt}
               onChange={(e) => setGeminiPublic({ ...geminiPublic, customPrompt: e.target.value })}
               rows={2}
-              className="w-full bg-[#121316] border border-white/10 rounded-xl p-3 text-xs text-white leading-relaxed focus:outline-none focus:border-cyan-500/50 resize-none"
+              className="w-full bg-ink-900 border border-white/10 rounded-xl p-3 text-xs text-white leading-relaxed focus:outline-none focus:border-cyan-500/50 resize-none"
               dir="auto"
             />
           </div>
@@ -421,7 +421,7 @@ export const LlmConnectionView: React.FC = () => {
       </div>
 
       {/* ================= LOCAL OLLAMA SERVER CARD ================= */}
-      <div className="bg-[#18191d] border border-white/[0.08] rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+      <div className="bg-ink-850 border border-white/[0.08] rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold text-white">
@@ -457,7 +457,7 @@ export const LlmConnectionView: React.FC = () => {
               type="text"
               value={endpoint}
               onChange={(e) => setEndpoint(e.target.value)}
-              className="w-full bg-[#121316] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-cyan-500/50"
+              className="w-full bg-ink-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-cyan-500/50"
               dir="ltr"
             />
           </div>
@@ -471,7 +471,7 @@ export const LlmConnectionView: React.FC = () => {
               type="text"
               value={localModel}
               onChange={(e) => setLocalModel(e.target.value)}
-              className="w-full bg-[#121316] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-cyan-500/50"
+              className="w-full bg-ink-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-cyan-500/50"
               dir="ltr"
             />
           </div>

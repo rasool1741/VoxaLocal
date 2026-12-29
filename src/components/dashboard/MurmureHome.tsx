@@ -7,17 +7,18 @@ import {
   Keyboard,
   FileAudio,
   Sliders,
-  Radio,
   Mic,
   Copy,
   Check,
   Trash2,
   ExternalLink,
-  Sparkles,
   WifiOff,
   Globe,
   KeyRound,
   Volume2,
+  ArrowLeft,
+  Radio,
+  Clock3,
 } from 'lucide-react';
 import {
   AudioLevelPayload,
@@ -27,6 +28,7 @@ import {
   ExecutionModePayload,
 } from '../../types/asr';
 import { AudioMatrixVisualizer } from './AudioMatrixVisualizer';
+import { BrandMark } from '../BrandMark';
 import { useLanguage } from '../../i18n/LanguageContext';
 
 interface MurmureHomeProps {
@@ -194,85 +196,206 @@ export const MurmureHome: React.FC<MurmureHomeProps> = ({
     return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
   };
 
+  const fa = language === 'fa';
+
   return (
-    <div className="flex-1 overflow-y-auto overflow-x-hidden p-3.5 sm:p-5 w-full max-w-full space-y-3.5 font-sans select-none min-w-0">
-      {/* Top Header Metrics Row */}
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
-        <div className="flex items-center gap-2 min-w-0">
-          <span
-            className={`w-2 h-2 rounded-full shrink-0 ${
-              execMode === 'online'
-                ? 'bg-cyan-400 shadow-[0_0_8px_#22d3ee]'
-                : 'bg-emerald-400 shadow-[0_0_8px_#34d399]'
-            }`}
-          />
-          <span className="text-xs text-slate-300 font-medium truncate">
-            {execMode === 'online' ? t('homeEngineOnline') : t('homeEngineOffline')}
-          </span>
+    <div className="flex-1 overflow-y-auto overflow-x-hidden p-3.5 sm:p-5 w-full max-w-full space-y-4 font-sans select-none min-w-0">
+      {/* ================= HERO: VOICE CONSOLE ================= */}
+      <section className="relative overflow-hidden rounded-3xl border border-saffron-400/20 bg-gradient-to-br from-ink-850 via-ink-850 to-ink-800 shadow-card animate-fade-up">
+        {/* Single watermark: the eight-point tile star, barely visible */}
+        <BrandMark className="absolute -bottom-10 -start-10 w-60 h-60 text-saffron-400 opacity-[0.06] pointer-events-none" />
+
+        <div className="relative p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-[1.12fr_0.88fr] gap-5 items-center">
+          {/* Copy & status */}
+          <div className="space-y-3 min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center gap-2 rounded-full border border-cream-100/10 bg-ink-950/50 px-3 py-1 text-[11px] font-semibold text-cream-200">
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    execMode === 'online'
+                      ? 'bg-saffron-400 shadow-[0_0_8px_rgb(var(--c-saffron-400)/0.9)]'
+                      : 'bg-mint-400 shadow-[0_0_8px_rgb(var(--c-mint-400)/0.9)]'
+                  }`}
+                />
+                {execMode === 'online' ? t('homeEngineOnline') : t('homeEngineOffline')}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-cream-100/10 bg-ink-950/40 px-2.5 py-1 text-[10.5px] font-medium text-cream-300">
+                <TrendingUp className="w-3 h-3 text-mint-400" />
+                <span dir="ltr">191.4 {fa ? 'کلمه/دقیقه' : 'wpm'}</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-cream-100/10 bg-ink-950/40 px-2.5 py-1 text-[10.5px] font-medium text-cream-300">
+                <FileText className="w-3 h-3 text-saffron-400" />
+                <span dir="ltr">
+                  {formatWordCount(totalWords > 0 ? totalWords : 45900)} {fa ? 'کلمه' : 'words'}
+                </span>
+              </span>
+            </div>
+
+            <h2 className="font-display text-[24px] sm:text-[27px] leading-[1.45] font-extrabold tracking-tight text-cream-50 text-balance">
+              {fa ? (
+                <>
+                  حرف بزن،
+                  <span className="text-saffron-400"> متنش آماده است.</span>
+                </>
+              ) : (
+                <>
+                  Speak.
+                  <span className="text-saffron-400"> It&apos;s already written.</span>
+                </>
+              )}
+            </h2>
+
+            <p className="text-[12.5px] leading-relaxed text-cream-400 max-w-xl">
+              {t('globalDictationHeroDesc')}
+            </p>
+
+            {/* Offline / online switch */}
+            <div className="flex flex-wrap items-center gap-2 pt-0.5">
+              <div
+                className="inline-flex items-center p-0.5 rounded-xl bg-ink-950/60 border border-cream-100/10"
+                role="group"
+                aria-label="Execution mode"
+              >
+                <button
+                  type="button"
+                  onClick={() => handleSwitchMode('offline')}
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-[10px] text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                    execMode === 'offline'
+                      ? 'bg-tile-400/15 text-tile-300 shadow-[inset_0_0_0_1px_rgb(var(--c-tile-400)/0.3)]'
+                      : 'text-cream-500 hover:text-cream-200'
+                  }`}
+                >
+                  <WifiOff className="w-3 h-3 shrink-0" />
+                  <span>{t('modeOfflineShort')}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSwitchMode('online')}
+                  className={`flex items-center gap-1.5 px-2.5 py-1 rounded-[10px] text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                    execMode === 'online'
+                      ? 'bg-saffron-500/15 text-saffron-300 shadow-[inset_0_0_0_1px_rgb(var(--c-saffron-400)/0.3)]'
+                      : 'text-cream-500 hover:text-cream-200'
+                  }`}
+                >
+                  <Globe className="w-3 h-3 shrink-0" />
+                  <span>{t('modeOnlineShort')}</span>
+                </button>
+              </div>
+              {execMode === 'offline' && !hasGeminiKey && onOpenLlmTab && (
+                <button
+                  onClick={onOpenLlmTab}
+                  className="text-[11px] font-medium text-tile-300 hover:text-tile-200 underline decoration-dotted underline-offset-4 cursor-pointer"
+                >
+                  {fa ? 'اتصال به هوش مصنوعی' : 'Connect AI'}
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Microphone console */}
+          <div className="relative rounded-2xl bg-ink-950/55 border border-cream-100/[0.08] p-3.5 sm:p-4 flex flex-col items-center gap-2.5 backdrop-blur-sm">
+            <div className="relative w-[92px] h-[92px] flex items-center justify-center">
+              <span className="absolute inset-1 rounded-full bg-saffron-500/20 blur-xl pointer-events-none" />
+              <span className="absolute inset-0 rounded-full border border-dashed border-saffron-400/30 pointer-events-none" />
+              <span className="absolute inset-[9px] rounded-full border border-tile-400/25 pointer-events-none" />
+              <button
+                onClick={handleTestModal}
+                disabled={isModalActive}
+                className="relative w-[62px] h-[62px] rounded-full bg-gradient-to-br from-saffron-400 to-saffron-600 text-slate-950 flex items-center justify-center shadow-[0_14px_30px_-10px_rgb(var(--c-saffron-500)/0.8),inset_0_1px_0_rgb(255_255_255/0.45)] transition-transform duration-150 hover:scale-[1.04] active:scale-95 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                title={t('testDictationModal')}
+              >
+                {isModalActive ? (
+                  <Radio className="w-6 h-6 animate-pulse" />
+                ) : (
+                  <Mic className="w-6 h-6" strokeWidth={2.2} />
+                )}
+              </button>
+            </div>
+
+            <div className="text-center space-y-0.5">
+              <p className="text-[12px] font-bold text-cream-100">
+                {isModalActive
+                  ? fa
+                    ? 'دیکته فعال است…'
+                    : 'Dictation is live…'
+                  : fa
+                    ? 'شروع دیکته زنده'
+                    : 'Start live dictation'}
+              </p>
+              <p className="text-[10.5px] text-cream-500">
+                {t('globalDictationHeroTitle')}
+              </p>
+            </div>
+
+            {!isAndroid && (
+              <div className="flex items-center justify-center gap-1.5 flex-wrap" dir="ltr">
+                {quickDictationSettings.shortcut.split('+').map((keyPart, idx) => (
+                  <React.Fragment key={idx}>
+                    {idx > 0 && <span className="text-cream-600 text-[10px]">+</span>}
+                    <kbd className="vox-kbd">{keyPart.trim()}</kbd>
+                  </React.Fragment>
+                ))}
+              </div>
+            )}
+
+            <div className="flex items-center justify-center gap-1.5 flex-wrap pt-0.5">
+              {!isAndroid && (
+                <button
+                  onClick={handleToggleAudioSource}
+                  disabled={isModalActive}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-[10.5px] font-semibold transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                    isSystemAudio
+                      ? 'bg-mint-500/15 border-mint-400/35 text-mint-300'
+                      : 'bg-cream-100/[0.04] hover:bg-cream-100/[0.08] border-cream-100/10 text-cream-200'
+                  }`}
+                  title={
+                    fa
+                      ? 'تغییر منبع صدا بین میکروفون و صدای سیستم (مرورگر / کلاس آنلاین / ویدیو)'
+                      : 'Switch audio source between Microphone and System Audio (Browser / Online Class / Media)'
+                  }
+                >
+                  {isSystemAudio ? (
+                    <Volume2 className="w-3 h-3 text-mint-300" />
+                  ) : (
+                    <Mic className="w-3 h-3 text-tile-300" />
+                  )}
+                  <span>
+                    {isSystemAudio
+                      ? fa
+                        ? 'صدای سیستم'
+                        : 'System audio'
+                      : fa
+                        ? 'میکروفون'
+                        : 'Microphone'}
+                  </span>
+                </button>
+              )}
+              {!isAndroid && (
+                <button
+                  onClick={onOpenShortcutsTab}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-cream-100/10 bg-cream-100/[0.04] hover:bg-saffron-500/10 hover:border-saffron-400/30 hover:text-saffron-300 text-cream-200 text-[10.5px] font-semibold transition-all cursor-pointer"
+                  title="Change global hotkey"
+                >
+                  <Keyboard className="w-3 h-3" />
+                  <span>{fa ? 'تغییر کلید' : 'Change key'}</span>
+                </button>
+              )}
+            </div>
+          </div>
         </div>
-
-        {/* Mode Switcher & Compact Metrics */}
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          {/* Offline / Online Mode Switcher */}
-          <div
-            className="inline-flex items-center p-0.5 rounded-full bg-[#151820] border border-white/10 shadow-inner"
-            role="group"
-            aria-label="Execution mode"
-          >
-            <button
-              type="button"
-              onClick={() => handleSwitchMode('offline')}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                execMode === 'offline'
-                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
-              }`}
-            >
-              <WifiOff className="w-3 h-3 shrink-0" />
-              <span>{t('modeOfflineShort')}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handleSwitchMode('online')}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                execMode === 'online'
-                  ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
-                  : 'text-slate-400 hover:text-slate-200 border border-transparent'
-              }`}
-            >
-              <Globe className="w-3 h-3 shrink-0" />
-              <span>{t('modeOnlineShort')}</span>
-            </button>
-          </div>
-
-          {/* Speed Badge */}
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#1b232c] border border-cyan-500/20 text-cyan-300 shadow-sm font-medium text-[11px]">
-            <TrendingUp className="w-3 h-3 text-emerald-400" />
-            <span dir="ltr">191.4 {language === 'fa' ? 'کلمه/دقیقه' : 'wpm'}</span>
-          </div>
-
-          {/* Word Count Badge */}
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#24211a] border border-amber-500/20 text-amber-300 shadow-sm font-medium text-[11px]">
-            <FileText className="w-3 h-3 text-amber-400" />
-            <span dir="ltr">
-              {formatWordCount(totalWords > 0 ? totalWords : 45900)} {language === 'fa' ? 'کلمه' : 'words'}
-            </span>
-          </div>
-        </div>
-      </div>
+      </section>
 
       {modeError && (
-        <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs flex flex-wrap items-center justify-between gap-2">
+        <div className="p-2.5 rounded-xl bg-saffron-500/10 border border-saffron-500/30 text-saffron-200 text-xs flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <KeyRound className="w-4 h-4 text-amber-400 shrink-0" />
+            <KeyRound className="w-4 h-4 text-saffron-400 shrink-0" />
             <span className="truncate">{modeError}</span>
           </div>
           {onOpenLlmTab && (
             <button
               type="button"
               onClick={onOpenLlmTab}
-              className="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] transition-colors cursor-pointer shrink-0"
+              className="px-3 py-1 rounded-lg bg-saffron-500 hover:bg-saffron-400 text-slate-950 font-bold text-[11px] transition-colors cursor-pointer shrink-0"
             >
               {t('geminiOpenSettings')}
             </button>
@@ -280,299 +403,181 @@ export const MurmureHome: React.FC<MurmureHomeProps> = ({
         </div>
       )}
 
-      {!hasGeminiKey && execMode === 'offline' && onOpenLlmTab && (
-        <div className="hidden" />
-      )}
+      {/* ================= QUICK ACTIONS ================= */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button
+          onClick={onOpenFileTranscribeTab}
+          className="group text-start vox-card vox-card-hover p-4 flex items-center gap-3.5 cursor-pointer relative overflow-hidden"
+        >
+          <span className="absolute inset-y-0 start-0 w-1 bg-tile-400/70 opacity-0 group-hover:opacity-100 transition-opacity" />
+          <span className="w-11 h-11 rounded-2xl bg-tile-400/10 border border-tile-400/25 flex items-center justify-center text-tile-300 shrink-0 group-hover:scale-105 transition-transform">
+            <FileAudio className="w-5 h-5" />
+          </span>
+          <span className="flex-1 min-w-0 space-y-0.5">
+            <span className="block text-[13px] font-bold text-cream-50">{t('fileTranscribeCardTitle')}</span>
+            <span className="block text-[11px] text-cream-400 leading-relaxed line-clamp-2">{t('fileTranscribeCardDesc')}</span>
+          </span>
+          <ArrowLeft className="w-4 h-4 text-cream-500 group-hover:text-tile-300 group-hover:-translate-x-0.5 transition-all shrink-0 rtl:rotate-180" />
+        </button>
 
-      {/* Hero Title & Description */}
-      <div className="space-y-0.5">
-        <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-cyan-400" />
-          <span>{language === 'fa' ? 'خوش آمدید!' : 'Welcome to VoxaLocal!'}</span>
-        </h2>
-        <p className="text-xs text-slate-400">
-          {t('murmureHeroSubtitle')}
-        </p>
+        <button
+          onClick={onOpenSettingsTab}
+          className="group text-start vox-card vox-card-hover p-4 flex items-center gap-3.5 cursor-pointer relative overflow-hidden"
+        >
+          <span className="absolute inset-y-0 start-0 w-1 bg-saffron-400/80 opacity-0 group-hover:opacity-100 transition-opacity" />
+          <span className="w-11 h-11 rounded-2xl bg-saffron-500/10 border border-saffron-400/25 flex items-center justify-center text-saffron-400 shrink-0 group-hover:scale-105 transition-transform">
+            <Sliders className="w-5 h-5" />
+          </span>
+          <span className="flex-1 min-w-0 space-y-0.5">
+            <span className="block text-[13px] font-bold text-cream-50">{t('settingsCardTitle')}</span>
+            <span className="block text-[11px] text-cream-400 leading-relaxed line-clamp-2">{t('settingsCardDesc')}</span>
+          </span>
+          <ArrowLeft className="w-4 h-4 text-cream-500 group-hover:text-saffron-300 group-hover:-translate-x-0.5 transition-all shrink-0 rtl:rotate-180" />
+        </button>
       </div>
 
-      {/* ================= PRIMARY FEATURE: REAL-TIME GLOBAL SHORTCUT MODAL ================= */}
-      <div className="bg-[#18191d] border border-cyan-500/30 rounded-xl p-4 sm:p-5 shadow-xl relative overflow-hidden space-y-3">
-        {/* Subtle top ambient glow */}
-        <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400/80 to-transparent pointer-events-none" />
-
-        <div className="flex flex-col gap-3">
-          <div className="space-y-1 w-full min-w-0">
+      {/* ================= ACTIVITY + MIC HEALTH ================= */}
+      <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_0.7fr] gap-4 items-start">
+        {/* Recent activity */}
+        <section className="space-y-2.5 min-w-0">
+          <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="flex h-2.5 w-2.5 relative shrink-0">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-cyan-500"></span>
-              </span>
-              <h3 className="text-sm sm:text-base font-bold text-white tracking-wide">
-                {t('globalDictationHeroTitle')}
+              <span className="w-1.5 h-1.5 rounded-full bg-saffron-400" />
+              <h3 className="text-[13px] font-bold text-cream-50 tracking-wide">
+                {t('recentActivityTitle')}
               </h3>
-            </div>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              {t('globalDictationHeroDesc')}
-            </p>
-          </div>
-
-          {/* Action Buttons */}
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            {!isAndroid && (
-              <button
-                onClick={handleToggleAudioSource}
-                disabled={isModalActive}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
-                  isSystemAudio
-                    ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300 shadow-sm shadow-emerald-500/15'
-                    : 'bg-white/[0.05] hover:bg-white/[0.09] border-white/10 text-slate-200'
-                }`}
-                title={
-                  language === 'fa'
-                    ? 'تغییر منبع صدا بین میکروفون و صدای سیستم (مرورگر / کلاس آنلاین / ویدیو)'
-                    : 'Switch audio source between Microphone and System Audio (Browser / Online Class / Media)'
-                }
-              >
-                {isSystemAudio ? (
-                  <Volume2 className="w-3.5 h-3.5 text-emerald-400" />
-                ) : (
-                  <Mic className="w-3.5 h-3.5 text-cyan-400" />
-                )}
-                <span>
-                  {isSystemAudio
-                    ? language === 'fa'
-                      ? 'صدای سیستم (مرورگر/مدیا)'
-                      : 'System Audio'
-                    : language === 'fa'
-                      ? 'میکروفون'
-                      : 'Microphone'}
-                </span>
-              </button>
-            )}
-
-            <button
-              onClick={handleTestModal}
-              disabled={isModalActive}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs shadow-md shadow-cyan-500/25 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-              title="Start voice dictation"
-            >
-              <Radio className="w-3.5 h-3.5" />
-              <span>
-                {isModalActive
-                  ? language === 'fa'
-                    ? 'مودال فعال است'
-                    : 'Modal Active'
-                  : isAndroid
-                    ? language === 'fa'
-                      ? 'شروع دیکته صوتی'
-                      : 'Start Voice Dictation'
-                    : t('testDictationModal')}
+              <span className="text-[10px] font-mono text-cream-400 bg-cream-100/[0.05] px-2 py-0.5 rounded-full border border-cream-100/[0.07]">
+                {recentRecords.length}
               </span>
-            </button>
-
-            {!isAndroid && (
-              <button
-                onClick={onOpenShortcutsTab}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.09] text-slate-200 border border-white/10 text-xs transition-colors cursor-pointer"
-                title="Change global hotkey"
-              >
-                <Keyboard className="w-3.5 h-3.5 text-cyan-400" />
-                <span>{t('changeShortcut')}</span>
-              </button>
-            )}
+            </div>
+            <div className="flex items-center gap-1">
+              {recentRecords.length > 0 && (
+                <button
+                  onClick={handleClearAll}
+                  className="text-[11px] text-cream-500 hover:text-pom-400 flex items-center gap-1 transition-colors cursor-pointer px-2 py-1 rounded-lg hover:bg-pom-500/10"
+                >
+                  <Trash2 className="w-3 h-3" />
+                  <span>{t('clearAllHistory')}</span>
+                </button>
+              )}
+            </div>
           </div>
-        </div>
 
-        {/* Global Shortcut Visual Keyboard Pills (Desktop only) */}
-        {!isAndroid && (
-        <div className="pt-2 flex flex-wrap items-center justify-between border-t border-white/[0.06] text-xs gap-2">
-          <div className="flex items-center gap-2 text-slate-400">
-            <span className="text-[11px]">{language === 'fa' ? 'کلید میانبر فعال سیستم:' : 'Active System Shortcut:'}</span>
-            <div className="flex items-center gap-1" dir="ltr">
-              {quickDictationSettings.shortcut.split('+').map((keyPart, idx) => (
-                <React.Fragment key={idx}>
-                  {idx > 0 && <span className="text-slate-500 text-xs">+</span>}
-                  <kbd className="px-2 py-0.5 rounded-md bg-[#252830] text-cyan-300 border border-cyan-500/30 font-mono text-[11px] font-bold shadow-md shadow-black/40">
-                    {keyPart.trim()}
-                  </kbd>
-                </React.Fragment>
+          {recentRecords.length === 0 ? (
+            <div className="vox-card border-dashed p-7 text-center text-cream-500 text-xs space-y-2.5">
+              <div className="w-12 h-12 mx-auto rounded-2xl bg-saffron-500/10 border border-saffron-400/20 flex items-center justify-center text-saffron-400">
+                <FileText className="w-5 h-5" />
+              </div>
+              <p className="max-w-sm mx-auto leading-relaxed text-cream-400">
+                {fa
+                  ? 'هنوز رونویسی انجام نشده است. کلید میانبر را فشار دهید تا اولین رونویسی شما آغاز شود.'
+                  : 'No recent transcripts yet. Press the global shortcut to start your first dictation.'}
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {recentRecords.map((item, index) => (
+                <div
+                  key={item.id}
+                  className="group vox-card vox-card-hover p-3 flex items-center gap-3 animate-fade-up"
+                  style={{ animationDelay: `${index * 45}ms` }}
+                >
+                  <span className="w-9 h-9 rounded-xl bg-ink-950/60 border border-cream-100/[0.07] flex items-center justify-center text-saffron-400 shrink-0">
+                    <FileText className="w-4 h-4" />
+                  </span>
+                  <div className="flex-1 min-w-0 space-y-0.5">
+                    <div className="flex items-center gap-2 text-[11px] min-w-0">
+                      <span className="text-cream-100 font-semibold truncate">{item.title}</span>
+                      <span className="text-cream-600 hidden sm:inline">•</span>
+                      <span className="text-cream-500 text-[10px] hidden sm:inline truncate">{item.createdAt}</span>
+                    </div>
+                    <p className="text-[11.5px] text-cream-400 truncate leading-relaxed" dir="auto">
+                      {item.text}
+                    </p>
+                    <div className="flex items-center gap-2 text-[10px] text-cream-500">
+                      <span className="inline-flex items-center gap-1 text-tile-300">
+                        <Clock3 className="w-2.5 h-2.5" />
+                        <span dir="ltr">{formatDuration(item.durationSecs || 0)}</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      onClick={() => handleCopy(item.id, item.text)}
+                      className="vox-icon-btn w-7 h-7"
+                      title="Copy transcript text"
+                    >
+                      {copiedId === item.id ? (
+                        <Check className="w-3.5 h-3.5 text-mint-400" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" />
+                      )}
+                    </button>
+                    <button
+                      onClick={() => handleDeleteItem(item.id)}
+                      className="vox-icon-btn w-7 h-7 hover:!text-pom-300 hover:!border-pom-500/30 hover:!bg-pom-500/15"
+                      title="Delete item"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
               ))}
             </div>
+          )}
+
+          <div className="pt-0.5">
+            <button
+              onClick={onOpenHistoryTab}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-[11.5px] font-semibold text-saffron-300 hover:text-saffron-200 bg-saffron-500/[0.08] hover:bg-saffron-500/[0.14] border border-saffron-400/20 hover:border-saffron-400/40 transition-all cursor-pointer"
+            >
+              <span>{t('viewAllHistory')}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </button>
           </div>
+        </section>
 
-          <span className="text-[11px] text-slate-400 italic">
-            {language === 'fa'
-              ? '✨ پس از فشردن کلید، مودال در پایین صفحه باز می‌شود و امکان ویرایش و کپی فوری را به شما می‌دهد.'
-              : '✨ Shortcut pops up the bottom-center desktop modal for live transcription & instant copy.'}
-          </span>
-        </div>
-        )}
-      </div>
-
-      {/* ================= TWO CORE CAPABILITY TILES ================= */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {/* Tile 1: File Transcription */}
-        <div className="bg-[#18191d] border border-white/[0.08] hover:border-amber-500/30 rounded-xl p-4 shadow-xl transition-all flex flex-col justify-between space-y-3">
-          <div className="space-y-1.5">
-            <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
-              <FileAudio className="w-4 h-4" />
+        {/* Mic health */}
+        <section className="vox-card p-4 space-y-3 relative overflow-hidden">
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-tile-400/50 to-transparent" />
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2">
+              <span className="w-7 h-7 rounded-lg bg-tile-400/10 border border-tile-400/25 flex items-center justify-center text-tile-300">
+                <Mic className="w-3.5 h-3.5" />
+              </span>
+              <h3 className="text-[12px] font-bold text-cream-100">
+                {t('micHealthCheck')}
+              </h3>
             </div>
-            <h4 className="text-xs sm:text-sm font-bold text-white">
-              {t('fileTranscribeCardTitle')}
-            </h4>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              {t('fileTranscribeCardDesc')}
-            </p>
           </div>
 
-          <button
-            onClick={onOpenFileTranscribeTab}
-            className="flex items-center justify-between w-full px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-amber-500/15 text-slate-300 hover:text-amber-300 border border-white/10 hover:border-amber-500/30 text-xs font-semibold transition-all cursor-pointer"
-          >
-            <span>{t('startFileTranscribe')}</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </button>
-        </div>
+          <AudioMatrixVisualizer level={audioLevel} isTesting={isMicTesting} isRecording={false} />
 
-        {/* Tile 2: Settings & Customization */}
-        <div className="bg-[#18191d] border border-white/[0.08] hover:border-indigo-500/30 rounded-xl p-4 shadow-xl transition-all flex flex-col justify-between space-y-3">
-          <div className="space-y-1.5">
-            <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
-              <Sliders className="w-4 h-4" />
-            </div>
-            <h4 className="text-xs sm:text-sm font-bold text-white">
-              {t('settingsCardTitle')}
-            </h4>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              {t('settingsCardDesc')}
-            </p>
-          </div>
-
-          <button
-            onClick={onOpenSettingsTab}
-            className="flex items-center justify-between w-full px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-indigo-500/15 text-slate-300 hover:text-indigo-300 border border-white/10 hover:border-indigo-500/30 text-xs font-semibold transition-all cursor-pointer"
-          >
-            <span>{t('openSettings')}</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      </div>
-
-      {/* ================= MICROPHONE HEALTH & LEVEL CHECK ================= */}
-      <div className="bg-[#18191d] border border-white/[0.08] rounded-2xl p-5 shadow-xl flex flex-col items-center justify-center space-y-3 relative overflow-hidden">
-        <div className="flex items-center justify-between w-full px-2">
-          <div className="flex items-center gap-2">
-            <Mic className="w-4 h-4 text-cyan-400" />
-            <h3 className="text-xs font-bold text-slate-200">
-              {t('micHealthCheck')}
-            </h3>
-          </div>
+          <p className="text-[10.5px] text-cream-400 text-center leading-relaxed">
+            {t('micTestingDesc')}
+          </p>
 
           <button
             onClick={() => setIsMicTesting(!isMicTesting)}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs transition-colors cursor-pointer ${
+            className={`w-full flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold transition-all cursor-pointer ${
               isMicTesting
-                ? 'bg-cyan-500/20 border-cyan-400/40 text-cyan-300'
-                : 'bg-white/[0.04] border-white/10 text-slate-400 hover:text-slate-200'
+                ? 'bg-tile-400/15 border-tile-400/40 text-tile-300'
+                : 'bg-cream-100/[0.04] border-cream-100/10 text-cream-300 hover:text-cream-100 hover:border-tile-400/30'
             }`}
           >
-            <span className={`w-2 h-2 rounded-full ${isMicTesting ? 'bg-cyan-400 animate-pulse' : 'bg-slate-500'}`} />
-            <span>{isMicTesting ? (language === 'fa' ? 'در حال پایش سیگنال' : 'Testing Active') : (language === 'fa' ? 'شروع تست' : 'Start Test')}</span>
-          </button>
-        </div>
-
-        {/* LED Matrix Equalizer */}
-        <AudioMatrixVisualizer level={audioLevel} isTesting={isMicTesting} isRecording={false} />
-
-        <p className="text-[11px] text-slate-400 text-center">
-          {t('micTestingDesc')}
-        </p>
-      </div>
-
-      {/* ================= RECENT ACTIVITY SECTION ================= */}
-      <div className="space-y-3 pt-2">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <h3 className="text-sm font-bold text-white tracking-wide">
-              {t('recentActivityTitle')}
-            </h3>
-            <span className="text-[10px] text-slate-400 bg-white/[0.05] px-2 py-0.5 rounded-full border border-white/5">
-              {recentRecords.length}
+            <span className={`w-1.5 h-1.5 rounded-full ${isMicTesting ? 'bg-tile-300 animate-pulse' : 'bg-cream-600'}`} />
+            <span>
+              {isMicTesting
+                ? fa
+                  ? 'در حال پایش سیگنال'
+                  : 'Testing Active'
+                : fa
+                  ? 'شروع تست'
+                  : 'Start Test'}
             </span>
-          </div>
-
-          {recentRecords.length > 0 && (
-            <button
-              onClick={handleClearAll}
-              className="text-xs text-slate-500 hover:text-rose-400 flex items-center gap-1 transition-colors cursor-pointer"
-            >
-              <Trash2 className="w-3.5 h-3.5" />
-              <span>{t('clearAllHistory')}</span>
-            </button>
-          )}
-        </div>
-
-        {recentRecords.length === 0 ? (
-          <div className="bg-[#18191d] border border-white/[0.06] rounded-2xl p-8 text-center text-slate-500 text-xs space-y-2">
-            <FileText className="w-8 h-8 text-slate-600 mx-auto" />
-            <p>{language === 'fa' ? 'هنوز رونویسی انجام نشده است. کلید میانبر را فشار دهید تا اولین رونویسی شما آغاز شود.' : 'No recent transcripts yet. Press the global shortcut to start your first dictation.'}</p>
-          </div>
-        ) : (
-          <div className="space-y-2.5">
-            {recentRecords.map((item) => (
-              <div
-                key={item.id}
-                className="bg-[#18191d] border border-white/[0.06] hover:border-white/15 rounded-xl p-3.5 transition-all flex items-center justify-between gap-4 group"
-              >
-                <div className="flex-1 min-w-0 space-y-1">
-                  <div className="flex items-center gap-2 text-xs">
-                    <span className="text-slate-300 font-semibold truncate max-w-xs">{item.title}</span>
-                    <span className="text-slate-500 text-[10px]">•</span>
-                    <span className="text-slate-500 text-[10px]">{item.createdAt}</span>
-                    <span className="text-slate-500 text-[10px]">•</span>
-                    <span className="text-cyan-400 text-[10px]">{formatDuration(item.durationSecs || 0)}</span>
-                  </div>
-                  <p className="text-xs text-slate-400 truncate leading-relaxed" dir="auto">
-                    {item.text}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    onClick={() => handleCopy(item.id, item.text)}
-                    className="p-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-slate-400 hover:text-cyan-300 transition-colors border border-white/5 cursor-pointer"
-                    title="Copy transcript text"
-                  >
-                    {copiedId === item.id ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    ) : (
-                      <Copy className="w-3.5 h-3.5" />
-                    )}
-                  </button>
-
-                  <button
-                    onClick={() => handleDeleteItem(item.id)}
-                    className="p-1.5 rounded-lg bg-white/[0.04] hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 transition-colors border border-white/5 cursor-pointer"
-                    title="Delete item"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* View All History Link Button */}
-        <div className="pt-2 flex justify-center">
-          <button
-            onClick={onOpenHistoryTab}
-            className="text-xs text-cyan-400 hover:text-cyan-300 transition-colors flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/15 border border-cyan-500/20 cursor-pointer"
-          >
-            <span>{t('viewAllHistory')}</span>
-            <ExternalLink className="w-3.5 h-3.5" />
           </button>
-        </div>
+        </section>
       </div>
     </div>
   );

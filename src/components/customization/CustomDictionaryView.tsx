@@ -104,7 +104,7 @@ export const CustomDictionaryView: React.FC = () => {
           value={newWord}
           onChange={(e) => setNewWord(e.target.value)}
           placeholder={language === 'fa' ? 'افزودن واژه یا نام جدید...' : 'Add new word or phrase...'}
-          className="flex-1 bg-[#18191d] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/50"
+          className="flex-1 bg-ink-850 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/50"
           dir="auto"
         />
         <button
@@ -124,12 +124,12 @@ export const CustomDictionaryView: React.FC = () => {
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           placeholder={language === 'fa' ? 'جستجو در واژگان...' : 'Search dictionary...'}
-          className="w-full bg-[#18191d]/60 border border-white/[0.06] rounded-xl ps-9 pe-4 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-white/20"
+          className="w-full bg-ink-850/60 border border-white/[0.06] rounded-xl ps-9 pe-4 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-white/20"
         />
       </div>
 
       {/* Words Grid */}
-      <div className="bg-[#18191d] border border-white/[0.08] rounded-2xl p-4 shadow-xl">
+      <div className="bg-ink-850 border border-white/[0.08] rounded-2xl p-4 shadow-xl">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
           {filtered.map((item) => (
             <div

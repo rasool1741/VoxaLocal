@@ -174,7 +174,7 @@ export const SystemView: React.FC<SystemViewProps> = ({
       </div>
 
       {/* Audio Hardware Input Device */}
-      <div className="bg-[#18191d] border border-white/[0.08] rounded-2xl p-6 shadow-xl space-y-4">
+      <div className="bg-ink-850 border border-white/[0.08] rounded-2xl p-6 shadow-xl space-y-4">
         <div className="flex items-center gap-2.5 text-white text-sm font-semibold">
           <Mic className="w-4 h-4 text-cyan-400" />
           <span>{language === 'fa' ? 'دستگاه ورودی صوتی (میکروفون)' : 'Audio Input Device'}</span>
@@ -183,18 +183,18 @@ export const SystemView: React.FC<SystemViewProps> = ({
         <select
           value={selectedDevice || '__default__'}
           onChange={(e) => handleDeviceChange(e.target.value)}
-          className="w-full bg-[#121316] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500/50"
+          className="w-full bg-ink-900 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500/50"
         >
-          <option value="__default__" className="bg-[#18191d] text-white">
+          <option value="__default__" className="bg-ink-850 text-white">
             {language === 'fa' ? 'میکروفون پیش‌فرض سیستم (Default)' : 'System Default Microphone'}
           </option>
-          <option value="__loopback_default__" className="bg-[#18191d] text-cyan-300">
+          <option value="__loopback_default__" className="bg-ink-850 text-cyan-300">
             {language === 'fa'
               ? '🔊 صدای سیستم پیش‌فرض (مرورگر / کلاس آنلاین / ویدیو)'
               : '🔊 System Audio Loopback (Default Output — Browser / Media)'}
           </option>
           {devices.map((d) => (
-            <option key={d.id} value={d.id} className="bg-[#18191d] text-white">
+            <option key={d.id} value={d.id} className="bg-ink-850 text-white">
               {d.kind === 'loopback'
                 ? language === 'fa'
                   ? `🔊 [صدای سیستم] ${d.name}`
@@ -207,7 +207,7 @@ export const SystemView: React.FC<SystemViewProps> = ({
       </div>
 
       {/* CPU Threads & Beam Search Configuration */}
-      <div className="bg-[#18191d] border border-white/[0.08] rounded-2xl p-6 shadow-xl space-y-4">
+      <div className="bg-ink-850 border border-white/[0.08] rounded-2xl p-6 shadow-xl space-y-4">
         <div className="flex items-center gap-2.5 text-white text-sm font-semibold">
           <Sliders className="w-4 h-4 text-indigo-400" />
           <span>{language === 'fa' ? 'پارامترهای استنتاج عصبی' : 'Neural Inference Parameters'}</span>
@@ -227,7 +227,7 @@ export const SystemView: React.FC<SystemViewProps> = ({
               onChange={(e) =>
                 setLocalSettings({ ...localSettings, threads: parseInt(e.target.value) || 4 })
               }
-              className="w-full bg-[#121316] border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono"
+              className="w-full bg-ink-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white font-mono"
             />
           </div>
 
@@ -241,12 +241,12 @@ export const SystemView: React.FC<SystemViewProps> = ({
               onChange={(e) =>
                 setLocalSettings({ ...localSettings, beamWidth: parseInt(e.target.value) || 4 })
               }
-              className="w-full bg-[#121316] border border-white/10 rounded-xl px-3 py-2 text-xs text-white"
+              className="w-full bg-ink-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white"
             >
-              <option value="1" className="bg-[#18191d] text-white">1 (Greedy - سریع‌ترین)</option>
-              <option value="2" className="bg-[#18191d] text-white">2 (Fast Beam)</option>
-              <option value="4" className="bg-[#18191d] text-white">4 (پیش‌فرض - تعادل دقت و سرعت)</option>
-              <option value="8" className="bg-[#18191d] text-white">8 (بالاترین دقت)</option>
+              <option value="1" className="bg-ink-850 text-white">1 (Greedy - سریع‌ترین)</option>
+              <option value="2" className="bg-ink-850 text-white">2 (Fast Beam)</option>
+              <option value="4" className="bg-ink-850 text-white">4 (پیش‌فرض - تعادل دقت و سرعت)</option>
+              <option value="8" className="bg-ink-850 text-white">8 (بالاترین دقت)</option>
             </select>
           </div>
         </div>
@@ -262,7 +262,7 @@ export const SystemView: React.FC<SystemViewProps> = ({
       </div>
 
       {/* Windows Startup & Silent GitHub Auto-Updater */}
-      <div className="bg-[#18191d] border border-white/[0.08] rounded-xl p-4 sm:p-5 shadow-xl space-y-4">
+      <div className="bg-ink-850 border border-white/[0.08] rounded-xl p-4 sm:p-5 shadow-xl space-y-4">
         <div className="flex items-center gap-2.5 text-white text-sm font-semibold">
           <Power className="w-4 h-4 text-emerald-400" />
           <span>{language === 'fa' ? 'اجرای خودکار در استارتاپ و به‌روزرسانی' : 'Windows Startup & Auto-Update'}</span>
@@ -391,7 +391,7 @@ export const SystemView: React.FC<SystemViewProps> = ({
       </div>
 
       {/* Model Manager Section */}
-      <div className="bg-[#18191d] border border-white/[0.08] rounded-xl p-4 sm:p-5 shadow-xl">
+      <div className="bg-ink-850 border border-white/[0.08] rounded-xl p-4 sm:p-5 shadow-xl">
         <ModelManager
           modelInfo={modelInfo}
           onRefresh={onRefreshModels}

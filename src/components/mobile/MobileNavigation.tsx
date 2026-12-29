@@ -48,7 +48,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   ];
 
   return (
-    <nav className="md:hidden shrink-0 bg-[#0e0f13]/95 backdrop-blur-xl border-t border-white/[0.08] px-1.5 py-1.5 flex items-center justify-around">
+    <nav className="md:hidden shrink-0 bg-ink-950/95 backdrop-blur-xl border-t border-white/[0.08] px-1.5 py-1.5 flex items-center justify-around">
       {items.map((item) => {
         const active = activeTab === item.id;
         return (
@@ -111,7 +111,7 @@ export const MobileDrawer: React.FC<MobileDrawerProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-72 max-w-[82vw] h-full bg-[#141518] border-s border-white/10 p-4 flex flex-col justify-between shadow-2xl"
+        className="w-72 max-w-[82vw] h-full bg-ink-900 border-s border-white/10 p-4 flex flex-col justify-between shadow-2xl"
         onClick={(e) => e.stopPropagation()}
         dir={language === 'fa' ? 'rtl' : 'ltr'}
       >

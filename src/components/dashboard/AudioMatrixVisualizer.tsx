@@ -85,7 +85,7 @@ export const AudioMatrixVisualizer: React.FC<AudioMatrixVisualizerProps> = ({
                     className={`w-2.5 h-1.5 rounded-[1.5px] transition-all duration-75 ${
                       isActive
                         ? activeColor
-                        : 'bg-[#1e2330] border border-white/[0.04]'
+                        : 'bg-ink-800 border border-white/[0.04]'
                     }`}
                   />
                 );

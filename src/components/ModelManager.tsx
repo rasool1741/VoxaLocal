@@ -489,7 +489,7 @@ export const ModelManager: React.FC<ModelManagerProps> = ({
             </div>
 
             {showRawMeta && (
-              <div className="bg-[#111215] border border-white/[0.06] rounded-lg p-3 space-y-2 text-[11px] font-mono max-h-44 overflow-y-auto" dir="ltr">
+              <div className="bg-ink-950 border border-white/[0.06] rounded-lg p-3 space-y-2 text-[11px] font-mono max-h-44 overflow-y-auto" dir="ltr">
                 <div className="text-slate-400 font-semibold">Hyperparameters (cfg):</div>
                 <div className="flex flex-wrap gap-1.5">
                   {meta.hyperparameters.map(([k, v]) => (

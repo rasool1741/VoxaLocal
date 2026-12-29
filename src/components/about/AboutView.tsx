@@ -2,6 +2,7 @@ import React from 'react';
 import { ShieldCheck, Cpu, ExternalLink, Code2 } from 'lucide-react';
 import { openUrl } from '@tauri-apps/plugin-opener';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { BrandMark } from '../BrandMark';
 
 export const AboutView: React.FC = () => {
   const { language } = useLanguage();
@@ -17,13 +18,9 @@ export const AboutView: React.FC = () => {
   return (
     <div className="flex-1 overflow-y-auto p-8 max-w-4xl mx-auto space-y-6 font-sans select-none text-slate-200">
       {/* Brand Header */}
-      <div className="bg-[#18191d] border border-white/[0.08] rounded-2xl p-8 shadow-xl flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:gap-6 text-center md:text-start">
-        <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-cyan-500 via-indigo-500 to-purple-500 p-[3px] shadow-xl shadow-cyan-500/20 shrink-0">
-          <div className="w-full h-full bg-[#141518] rounded-full flex items-center justify-center">
-            <svg className="w-10 h-10 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M2 12h2M6 8v8M10 5v14M14 9v6M18 11v2M22 12h-2" />
-            </svg>
-          </div>
+      <div className="bg-ink-850 border border-white/[0.08] rounded-2xl p-8 shadow-xl flex flex-col md:flex-row items-center space-y-4 md:space-y-0 md:gap-6 text-center md:text-start">
+        <div className="w-20 h-20 rounded-2xl bg-saffron-500/[0.08] border border-saffron-400/30 flex items-center justify-center shrink-0">
+          <BrandMark className="w-12 h-12 text-saffron-400" />
         </div>
 
         <div className="space-y-1.5 flex-1">
@@ -42,7 +39,7 @@ export const AboutView: React.FC = () => {
       </div>
 
       {/* Offline & Privacy Guarantee Card */}
-      <div className="bg-[#18191d] border border-white/[0.08] rounded-2xl p-6 shadow-xl space-y-4">
+      <div className="bg-ink-850 border border-white/[0.08] rounded-2xl p-6 shadow-xl space-y-4">
         <div className="flex items-center gap-2.5 text-white text-sm font-bold">
           <ShieldCheck className="w-5 h-5 text-emerald-400" />
           <span>{language === 'fa' ? 'تضمین حریم خصوصی و عملکرد ۱۰۰٪ آفلاین' : '100% Offline & Privacy Guarantee'}</span>
@@ -71,7 +68,7 @@ export const AboutView: React.FC = () => {
       </div>
 
       {/* Technical Specifications */}
-      <div className="bg-[#18191d] border border-white/[0.08] rounded-2xl p-6 shadow-xl space-y-3">
+      <div className="bg-ink-850 border border-white/[0.08] rounded-2xl p-6 shadow-xl space-y-3">
         <div className="flex items-center gap-2.5 text-white text-sm font-bold">
           <Cpu className="w-5 h-5 text-indigo-400" />
           <span>{language === 'fa' ? 'مشخصات فنی و موتور بازشناسی' : 'Engine & Architectural Stack'}</span>

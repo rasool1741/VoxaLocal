@@ -271,7 +271,7 @@ export const MobileDictationSheet: React.FC<MobileDictationSheetProps> = ({
       className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4"
       dir={language === 'fa' ? 'rtl' : 'ltr'}
     >
-      <div className="w-full max-w-lg bg-[#12141a] border-t sm:border border-white/15 rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
+      <div className="w-full max-w-lg bg-ink-900 border-t sm:border border-white/15 rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden">
         {/* Header */}
         <div className="px-4 py-3.5 border-b border-white/[0.08] flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -371,7 +371,7 @@ export const MobileDictationSheet: React.FC<MobileDictationSheetProps> = ({
             }}
             dir="auto"
             rows={6}
-            className="w-full flex-1 p-3 rounded-2xl bg-[#0b0d12] border border-white/[0.08] focus:border-cyan-400/50 text-slate-100 text-sm leading-relaxed resize-none focus:outline-none"
+            className="w-full flex-1 p-3 rounded-2xl bg-ink-950 border border-white/[0.08] focus:border-cyan-400/50 text-slate-100 text-sm leading-relaxed resize-none focus:outline-none"
             placeholder={
               execMode === 'online'
                 ? language === 'fa'

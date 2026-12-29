@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { invoke } from '@tauri-apps/api/core';
-import { History, Search, Trash2, Copy, Download, Clock, Calendar, Check } from 'lucide-react';
+import { History, Search, Trash2, Copy, Download, Clock, Calendar, Check, FileText } from 'lucide-react';
 import { TranscriptRecord } from '../types/asr';
 import { exportAsFile } from '../utils/exportFormats';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export const HistoryView: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [records, setRecords] = useState<TranscriptRecord[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedRecord, setSelectedRecord] = useState<TranscriptRecord | null>(null);
@@ -61,120 +61,122 @@ export const HistoryView: React.FC = () => {
   );
 
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
-      {/* Header bar */}
-      <div className="bg-navy-900/60 border border-slate-800/80 rounded-2xl p-5 backdrop-blur-md flex flex-col gap-4 shadow-xl">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center shrink-0">
-              <History className="w-4.5 h-4.5 text-cyan-400" />
-            </div>
-            <div className="min-w-0">
-              <h2 className="text-sm font-bold text-slate-100 truncate">{t('historyTitle')}</h2>
-              <p className="text-xs text-slate-400 truncate">
-                {t('historySubtitle')}
-              </p>
-            </div>
+    <div className="max-w-5xl mx-auto space-y-4 animate-fade-up">
+      {/* Header */}
+      <header className="flex flex-col gap-3">
+        <div className="flex items-center gap-3">
+          <span className="w-11 h-11 rounded-2xl bg-saffron-500/10 border border-saffron-400/25 flex items-center justify-center text-saffron-400 shrink-0">
+            <History className="w-5 h-5" />
+          </span>
+          <div className="min-w-0">
+            <h2 className="vox-page-title text-xl truncate">{t('historyTitle')}</h2>
+            <p className="text-[11.5px] text-cream-400 truncate mt-0.5">{t('historySubtitle')}</p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3 w-full">
-          {/* Search bar */}
+        <div className="flex items-center gap-2 w-full">
           <div className="relative flex-1 min-w-0">
-            <Search className="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-cream-500 absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder={t('searchPlaceholder')}
-              className="w-full bg-navy-950 border border-slate-800 rounded-xl pl-3 pr-9 py-2 text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-cyan-500/40 shadow-inner"
+              className="vox-input !ps-9 !py-2.5"
             />
           </div>
 
           {records.length > 0 && (
             <button
               onClick={handleClearAll}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-medium transition-colors shrink-0 whitespace-nowrap shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-pom-500/10 hover:bg-pom-500/20 text-pom-300 border border-pom-500/25 text-[11.5px] font-semibold transition-colors shrink-0 whitespace-nowrap cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5 shrink-0" />
               <span>{t('clearAllHistory')}</span>
             </button>
           )}
         </div>
-      </div>
+      </header>
 
-      {/* Main Records List & Detail View */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {/* Left Column: List */}
-        <div className="md:col-span-1 space-y-3 max-h-[600px] overflow-y-auto pr-1">
+      {/* List + detail */}
+      <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-4 items-start">
+        {/* Records list */}
+        <div className="space-y-2 md:max-h-[600px] overflow-y-auto pe-1">
           {filtered.length === 0 ? (
-            <div className="bg-navy-900/40 border border-slate-800/60 rounded-2xl p-8 text-center text-slate-500 text-xs">
-              {t('noHistory')}
+            <div className="vox-card border-dashed p-7 text-center text-cream-500 text-xs space-y-2">
+              <FileText className="w-6 h-6 mx-auto text-cream-600" />
+              <p>{t('noHistory')}</p>
             </div>
           ) : (
             filtered.map((record) => {
               const isSelected = selectedRecord?.id === record.id;
               return (
-                <div
+                <button
                   key={record.id}
                   onClick={() => setSelectedRecord(record)}
-                  className={`p-4 rounded-xl border cursor-pointer transition-all ${
+                  className={`relative w-full text-start p-3.5 rounded-2xl border transition-all cursor-pointer overflow-hidden ${
                     isSelected
-                      ? 'bg-cyan-500/10 border-cyan-500/40 shadow-sm shadow-cyan-500/10'
-                      : 'bg-navy-900/60 border-slate-800/80 hover:bg-slate-800/40'
+                      ? 'bg-saffron-500/[0.10] border-saffron-400/40 shadow-card'
+                      : 'bg-ink-850/70 border-cream-100/[0.07] hover:border-cream-100/20 hover:bg-ink-850'
                   }`}
                 >
+                  {isSelected && (
+                    <span className="absolute start-0 top-1/2 -translate-y-1/2 w-[3px] h-8 rounded-full bg-saffron-400" />
+                  )}
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <h3 className="text-xs font-semibold text-slate-200 truncate flex-1 min-w-0">
+                    <h3 className="text-[12px] font-bold text-cream-100 truncate flex-1 min-w-0">
                       {record.title}
                     </h3>
-                    <span className="text-[10px] font-mono text-cyan-400 bg-cyan-500/10 px-1.5 py-0.5 rounded border border-cyan-500/20 shrink-0" dir="ltr">
+                    <span
+                      className="text-[9.5px] font-mono uppercase text-tile-300 bg-tile-400/10 border border-tile-400/20 px-1.5 py-0.5 rounded-md shrink-0"
+                      dir="ltr"
+                    >
                       {record.language}
                     </span>
                   </div>
 
-                  <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed mb-3">
+                  <p className="text-[11px] text-cream-400 line-clamp-2 leading-relaxed mb-2.5">
                     {record.text}
                   </p>
 
-                  <div className="flex items-center justify-between text-[11px] text-slate-500 font-mono">
+                  <div className="flex items-center justify-between text-[10px] text-cream-500 font-mono">
                     <span>
                       {record.wordCount} {t('wordsCount')}
                     </span>
-                    <span dir="ltr">{record.durationSecs.toFixed(0)}s</span>
+                    <span dir="ltr" className="text-saffron-400/90">{record.durationSecs.toFixed(0)}s</span>
                   </div>
-                </div>
+                </button>
               );
             })
           )}
         </div>
 
-        {/* Right Column: Detailed Record View */}
-        <div className="md:col-span-2">
+        {/* Detail */}
+        <div className="min-w-0">
           {selectedRecord ? (
-            <div className="bg-navy-900/60 border border-slate-800/80 rounded-2xl p-6 backdrop-blur-md space-y-4 shadow-xl">
-              <div className="flex items-center justify-between pb-4 border-b border-slate-800 flex-wrap gap-2">
-                <div>
-                  <h3 className="text-sm font-bold text-slate-100">{selectedRecord.title}</h3>
-                  <div className="flex items-center gap-3 text-xs text-slate-500 mt-1">
+            <div className="vox-card p-4 sm:p-5 space-y-4">
+              <div className="flex items-start justify-between pb-3.5 border-b border-cream-100/[0.07] flex-wrap gap-2">
+                <div className="min-w-0">
+                  <h3 className="text-[14px] font-bold text-cream-50 truncate">{selectedRecord.title}</h3>
+                  <div className="flex items-center gap-3 text-[10.5px] text-cream-500 mt-1">
                     <span className="flex items-center gap-1">
-                      <Calendar className="w-3 h-3 text-cyan-400" />
+                      <Calendar className="w-3 h-3 text-tile-300" />
                       <span>{selectedRecord.createdAt}</span>
                     </span>
                     <span className="flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-cyan-400" />
+                      <Clock className="w-3 h-3 text-tile-300" />
                       <span dir="ltr">{selectedRecord.durationSecs.toFixed(1)}s</span>
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   <button
                     onClick={() => handleCopy(selectedRecord.id, selectedRecord.text)}
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition-colors shadow-sm"
+                    className="vox-btn-primary !py-1.5 !px-3 !text-[11px]"
                   >
                     {copiedId === selectedRecord.id ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      <Check className="w-3.5 h-3.5" />
                     ) : (
                       <Copy className="w-3.5 h-3.5" />
                     )}
@@ -186,41 +188,48 @@ export const HistoryView: React.FC = () => {
                       onClick={() =>
                         exportAsFile(selectedRecord.srtContent!, `${selectedRecord.title}.srt`)
                       }
-                      className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors shadow-sm"
+                      className="vox-icon-btn w-8 h-8"
                       title="Download SRT"
                     >
-                      <Download className="w-4 h-4" />
+                      <Download className="w-3.5 h-3.5" />
                     </button>
                   )}
 
                   <button
                     onClick={() => handleDelete(selectedRecord.id)}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"
+                    className="vox-icon-btn w-8 h-8 hover:!text-pom-300 hover:!border-pom-500/30 hover:!bg-pom-500/15"
                     title={t('deleteItem')}
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
 
-              {/* Text Area */}
-              <div className="bg-navy-950/70 p-5 rounded-xl text-slate-100 text-sm leading-relaxed max-h-96 overflow-y-auto select-text font-sans shadow-inner">
+              {/* Transcript text */}
+              <div className="bg-ink-950/60 border border-cream-100/[0.06] p-4 rounded-2xl text-cream-100 text-[13px] leading-loose max-h-96 overflow-y-auto select-text font-sans">
                 {selectedRecord.text}
               </div>
 
-              {/* SRT Preview (if available) */}
+              {/* SRT preview */}
               {selectedRecord.srtContent && (
-                <div className="space-y-1">
-                  <span className="text-xs text-slate-400 font-semibold">{t('srtPreview')}</span>
-                  <pre className="bg-navy-950/60 p-3 rounded-xl text-xs text-cyan-300/80 font-mono max-h-40 overflow-y-auto shadow-inner" dir="ltr">
+                <div className="space-y-1.5">
+                  <span className="vox-section-title block">{t('srtPreview')}</span>
+                  <pre className="bg-ink-950/70 border border-cream-100/[0.06] p-3 rounded-xl text-[11px] text-tile-300/90 font-mono max-h-40 overflow-y-auto" dir="ltr">
                     {selectedRecord.srtContent}
                   </pre>
                 </div>
               )}
             </div>
           ) : (
-            <div className="bg-navy-900/40 border border-slate-800/60 rounded-2xl p-12 text-center text-slate-500 text-xs h-full flex flex-col items-center justify-center">
-              {t('selectHistoryItem')}
+            <div className="vox-card border-dashed p-10 text-center text-cream-500 text-xs min-h-[220px] flex flex-col items-center justify-center gap-2.5">
+              <span className="w-10 h-10 rounded-2xl bg-cream-100/[0.04] border border-cream-100/[0.07] flex items-center justify-center text-cream-500">
+                <FileText className="w-4 h-4" />
+              </span>
+              <span>
+                {language === 'fa'
+                  ? t('selectHistoryItem')
+                  : t('selectHistoryItem')}
+              </span>
             </div>
           )}
         </div>

@@ -110,7 +110,7 @@ export const FormattingRulesView: React.FC = () => {
       </div>
 
       {/* Toggles Card */}
-      <div className="bg-[#18191d] border border-white/[0.08] rounded-2xl p-5 shadow-xl space-y-4">
+      <div className="bg-ink-850 border border-white/[0.08] rounded-2xl p-5 shadow-xl space-y-4">
         <h3 className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
           {language === 'fa' ? 'قواعد نگارش هوشمند' : 'Typographic Enhancements'}
         </h3>
@@ -161,7 +161,7 @@ export const FormattingRulesView: React.FC = () => {
           value={trigger}
           onChange={(e) => setTrigger(e.target.value)}
           placeholder={language === 'fa' ? 'کلمه گفتاری (مثال: علامت تعجب)...' : 'Spoken phrase (e.g. exclamation mark)...'}
-          className="flex-1 bg-[#18191d] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/50"
+          className="flex-1 bg-ink-850 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/50"
           dir="auto"
         />
         <input
@@ -169,7 +169,7 @@ export const FormattingRulesView: React.FC = () => {
           value={replacement}
           onChange={(e) => setReplacement(e.target.value)}
           placeholder={language === 'fa' ? 'جایگزین (مثال: !)...' : 'Replacement (e.g. !)...'}
-          className="w-40 bg-[#18191d] border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/50 text-center"
+          className="w-40 bg-ink-850 border border-white/10 rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/50 text-center"
           dir="auto"
         />
         <button
@@ -182,7 +182,7 @@ export const FormattingRulesView: React.FC = () => {
       </form>
 
       {/* Rules Table */}
-      <div className="bg-[#18191d] border border-white/[0.08] rounded-2xl p-4 shadow-xl space-y-2">
+      <div className="bg-ink-850 border border-white/[0.08] rounded-2xl p-4 shadow-xl space-y-2">
         {rules.map((rule) => (
           <div
             key={rule.id}

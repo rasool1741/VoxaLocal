@@ -186,22 +186,19 @@ export const DictationIcon: React.FC = () => {
         onPointerCancel={onPointerUp}
         onClick={onClick}
         onDragStart={(e) => e.preventDefault()}
-        className={`relative w-[60px] h-[60px] rounded-full flex items-center justify-center cursor-pointer touch-none outline-none transition-all duration-200 ${
+        className={`relative w-14 h-14 rounded-full flex items-center justify-center cursor-pointer touch-none outline-none transition-colors duration-150 ${
           isRecording
-            ? 'bg-gradient-to-tr from-rose-600 via-rose-500 to-cyan-400 border border-rose-200/50 shadow-[0_8px_24px_rgba(244,63,94,0.5),inset_0_1px_0_rgba(255,255,255,0.25)]'
-            : 'bg-[#111217]/95 border border-cyan-400/50 shadow-[0_8px_24px_rgba(0,0,0,0.65),0_0_18px_rgba(6,182,212,0.28),inset_0_1px_0_rgba(255,255,255,0.08)] hover:border-cyan-300/80 hover:shadow-[0_8px_24px_rgba(0,0,0,0.65),0_0_24px_rgba(6,182,212,0.45),inset_0_1px_0_rgba(255,255,255,0.1)]'
-        } ${isBusy ? 'opacity-80' : ''}`}
+            ? 'bg-saffron-500 border-[1.5px] border-saffron-400'
+            : 'bg-ink-850 border-[1.5px] border-saffron-400 hover:border-saffron-300'
+        } shadow-[0_12px_28px_-8px_rgba(0,0,0,0.65)] ${isBusy ? 'opacity-70' : ''}`}
       >
         {isRecording && (
-          <>
-            <span className="absolute inset-0 rounded-full border-2 border-rose-300/60 animate-ping pointer-events-none" />
-            <span className="absolute -inset-[3px] rounded-full border border-cyan-300/35 pointer-events-none" />
-          </>
+          <span className="absolute -inset-[3px] rounded-full border border-saffron-400/50 animate-soft-pulse pointer-events-none" />
         )}
         {isRecording ? (
-          <span className="w-[18px] h-[18px] rounded-[4px] bg-white shadow-[0_0_8px_rgba(255,255,255,0.6)]" />
+          <span className="w-4 h-4 rounded-[4px] bg-[#1B1917]" />
         ) : (
-          <Mic className="w-[26px] h-[26px] text-cyan-200" strokeWidth={2.1} />
+          <Mic className="w-6 h-6 text-saffron-400" strokeWidth={1.9} />
         )}
       </button>
     </div>

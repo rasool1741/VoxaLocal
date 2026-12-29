@@ -86,7 +86,7 @@ export const ShortcutsView: React.FC = () => {
       </div>
 
       {/* Main Hotkey Card */}
-      <div className="bg-[#18191d] border border-white/[0.08] rounded-2xl p-6 shadow-xl space-y-5">
+      <div className="bg-ink-850 border border-white/[0.08] rounded-2xl p-6 shadow-xl space-y-5">
         <div className="flex items-center justify-between">
           <div>
             <h3 className="text-sm font-bold text-white">
@@ -121,7 +121,7 @@ export const ShortcutsView: React.FC = () => {
             className={`flex-1 py-4 px-6 rounded-2xl border text-center transition-all cursor-pointer shadow-inner ${
               isRecording
                 ? 'bg-cyan-500/10 border-cyan-400 text-cyan-300 ring-4 ring-cyan-500/20 animate-pulse font-bold text-sm'
-                : 'bg-[#121316] border-white/10 hover:border-white/20 text-white font-mono text-sm'
+                : 'bg-ink-900 border-white/10 hover:border-white/20 text-white font-mono text-sm'
             }`}
           >
             {isRecording ? t('recordingShortcut') : settings.shortcut}
@@ -144,7 +144,7 @@ export const ShortcutsView: React.FC = () => {
       </div>
 
       {/* Auto Paste & Behaviors */}
-      <div className="bg-[#18191d] border border-white/[0.08] rounded-2xl p-6 shadow-xl space-y-4">
+      <div className="bg-ink-850 border border-white/[0.08] rounded-2xl p-6 shadow-xl space-y-4">
         <h3 className="text-xs font-semibold text-slate-300 uppercase tracking-wider">
           {language === 'fa' ? 'رفتار پس از پایان دیکته' : 'Post-Dictation Actions'}
         </h3>

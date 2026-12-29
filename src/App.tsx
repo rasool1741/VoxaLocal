@@ -115,7 +115,7 @@ const MainApp: React.FC = () => {
 
   return (
     <div
-      className="flex flex-col h-screen bg-[#111215] text-slate-100 overflow-hidden font-sans select-none border border-white/[0.08]"
+      className="flex flex-col h-screen bg-ink-950 text-cream-100 overflow-hidden font-sans select-none"
       dir={language === 'fa' ? 'rtl' : 'ltr'}
     >
       <TitleBar isMobile={isAndroid} />
@@ -125,7 +125,7 @@ const MainApp: React.FC = () => {
         <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
 
         {/* Main Workspace Body */}
-        <main className="flex-1 flex flex-col h-full bg-[#111215] overflow-hidden relative min-w-0">
+        <main className="flex-1 flex flex-col h-full bg-ink-950 overflow-hidden relative min-w-0">
         {pendingUpdate && !updateBannerDismissed && (
           <div className="mx-3 mt-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-200 text-xs flex flex-wrap items-center justify-between gap-2 shadow-lg shrink-0">
             <div className="flex items-center gap-2 min-w-0">
