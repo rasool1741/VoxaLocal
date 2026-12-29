@@ -29,8 +29,8 @@ impl Default for QuickDictationSettings {
         Self {
             enabled: true,
             shortcut: "Ctrl+Shift+B".to_string(),
-            mode: PttMode::Toggle,
-            auto_paste: false,
+            mode: PttMode::PushToTalk,
+            auto_paste: true,
             timeout_seconds: 15,
             show_waveform: true,
         }
@@ -71,27 +71,30 @@ impl ShortcutManager {
             return;
         }
 
-        let asr_engine = app.state::<Arc<AsrEngine>>();
-        if current_state == PttState::Result
-            || current_state == PttState::Starting
-            || OverlayManager::is_visible(app)
-            || asr_engine.is_recording()
-        {
-            log::warn!(
-                "Ignoring start request: a dictation modal or recording session is already active (state={:?}).",
-                current_state
-            );
-            if OverlayManager::is_visible(app) {
-                let app_ui = app.clone();
-                let _ = app.run_on_main_thread(move || {
-                    let _ = OverlayManager::show(&app_ui, false);
-                });
-            }
+        if current_state == PttState::Starting {
+            log::warn!("Ignoring start request: dictation is already starting.");
             return;
         }
 
-        self.state_machine.write().on_press();
-        self.start_quick_dictation(app, false);
+        let asr_engine = app.state::<Arc<AsrEngine>>();
+        if asr_engine.is_recording() {
+            log::warn!("Ignoring start request: another recording session is already active.");
+            return;
+        }
+
+        // A previous result or error overlay may still be open. Dismiss it so the fresh
+        // session starts from a clean Idle state instead of being blocked by stale UI.
+        if matches!(
+            current_state,
+            PttState::Result | PttState::Cancelled | PttState::Error
+        ) || OverlayManager::is_visible(app)
+        {
+            self.dismiss_overlay(app);
+        }
+
+        if self.state_machine.write().on_press() {
+            self.start_quick_dictation(app, false);
+        }
     }
 
     pub fn can_start_from_wake_word(ptt_state: PttState, asr_is_recording: bool) -> bool {
@@ -184,37 +187,75 @@ impl ShortcutManager {
         match state {
             ShortcutState::Pressed => {
                 log::info!("Global shortcut PRESSED");
-                let current_state = self.state_machine.read().state();
+                let (current_state, mode) = {
+                    let sm = self.state_machine.read();
+                    (sm.state(), sm.mode())
+                };
 
-                if current_state == PttState::Recording || current_state == PttState::Finalizing {
-                    // In Toggle workflow, pressing shortcut while recording stops session and reviews
-                    self.stop_quick_dictation(app);
-                } else {
-                    let asr_engine = app.state::<Arc<AsrEngine>>();
-                    if current_state == PttState::Result
-                        || current_state == PttState::Starting
-                        || OverlayManager::is_visible(app)
-                        || asr_engine.is_recording()
-                    {
-                        log::warn!(
-                            "Ignoring global shortcut press: dictation modal or recording already active (state={:?}).",
-                            current_state
-                        );
-                        if OverlayManager::is_visible(app) {
-                            let app_ui = app.clone();
-                            let _ = app.run_on_main_thread(move || {
-                                let _ = OverlayManager::show(&app_ui, false);
-                            });
+                match mode {
+                    PttMode::PushToTalk => {
+                        // While the key is held, the OS may emit auto-repeat presses: ignore
+                        // them if a session is already starting, recording, or finalizing.
+                        if matches!(
+                            current_state,
+                            PttState::Starting | PttState::Recording | PttState::Finalizing
+                        ) {
+                            return;
                         }
-                        return;
+
+                        // Leftover result overlay from a previous dictation: dismiss it and start fresh.
+                        if current_state == PttState::Result || OverlayManager::is_visible(app) {
+                            self.dismiss_overlay(app);
+                        }
+
+                        let asr_engine = app.state::<Arc<AsrEngine>>();
+                        if asr_engine.is_recording() {
+                            log::warn!(
+                                "Ignoring global shortcut press: another recording session is already active."
+                            );
+                            return;
+                        }
+
+                        if self.state_machine.write().on_press() {
+                            self.start_quick_dictation(app, false);
+                        }
                     }
-                    // Only when idle/hidden, pressing shortcut opens modal and begins listening
-                    self.state_machine.write().on_press();
-                    self.start_quick_dictation(app, false);
+                    PttMode::Toggle => {
+                        if current_state == PttState::Recording
+                            || current_state == PttState::Finalizing
+                        {
+                            // In Toggle workflow, pressing the shortcut while recording stops the session.
+                            self.stop_quick_dictation(app);
+                        } else if current_state == PttState::Starting {
+                            // Pressed again while startup is still in progress: latch a stop request.
+                            let _ = self.state_machine.write().on_press();
+                        } else {
+                            if current_state == PttState::Result || OverlayManager::is_visible(app) {
+                                self.dismiss_overlay(app);
+                            }
+
+                            let asr_engine = app.state::<Arc<AsrEngine>>();
+                            if asr_engine.is_recording() {
+                                log::warn!(
+                                    "Ignoring global shortcut press: another recording session is already active."
+                                );
+                                return;
+                            }
+
+                            if self.state_machine.write().on_press() {
+                                self.start_quick_dictation(app, false);
+                            }
+                        }
+                    }
                 }
             }
             ShortcutState::Released => {
-                // Key release does not affect Toggle workflow
+                log::info!("Global shortcut RELEASED");
+                // Push-to-Talk stops recording on release. In Toggle mode on_release() is a no-op.
+                let should_stop = self.state_machine.write().on_release();
+                if should_stop {
+                    self.stop_quick_dictation(app);
+                }
             }
         }
     }
@@ -314,11 +355,17 @@ impl ShortcutManager {
         });
 
         // 7. Notify state machine and UI
-        self.state_machine.write().on_started();
+        let should_stop_immediately = self.state_machine.write().on_started();
         if from_wake_word && asr_engine.vocal_mode_config().sound_feedback {
             let _ = app.emit("quick-dictation://wake-chime", ());
         }
         let _ = app.emit("quick-dictation://started", session_id);
+
+        // The Push-to-Talk key was released while the session was still starting:
+        // stop now so a quick tap still finalizes and pastes cleanly.
+        if should_stop_immediately {
+            self.stop_quick_dictation(app);
+        }
     }
 
     pub fn cancel_dictation_session(&self, app: &AppHandle) {

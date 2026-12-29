@@ -20,6 +20,7 @@ import {
   ExecutionMode,
   ExecutionModePayload,
   PartialEventPayload,
+  QuickDictationSettings,
   WordItem,
 } from '../../types/asr';
 import { wordsToPlainString } from '../../utils/exportFormats';
@@ -197,6 +198,8 @@ export const QuickDictationOverlay: React.FC = () => {
         setIsRecording(true);
         setOverlayState('recording');
         setRecordingSeconds(0);
+        setPasted(false);
+        setCopied(false);
         startTimeRef.current = Date.now();
         refreshExecutionMode();
       });
@@ -299,7 +302,7 @@ export const QuickDictationOverlay: React.FC = () => {
       });
       unlistens.push(uCommit);
 
-      const uFinalized = await listen('quick-dictation://finalized', () => {
+      const uFinalized = await listen('quick-dictation://finalized', async () => {
         setIsRecording(false);
         setIsTranscribingOnline(false);
         setOverlayState('result');
@@ -346,6 +349,17 @@ export const QuickDictationOverlay: React.FC = () => {
               }),
             },
           }).catch(console.error);
+
+          // Auto-paste into the app that was focused before dictation started.
+          try {
+            const qdSettings = await invoke<QuickDictationSettings>('get_quick_dictation_settings');
+            if (qdSettings.autoPaste) {
+              setPasted(true);
+              await invoke('trigger_quick_dictation_paste', { text: textToSave });
+            }
+          } catch (err) {
+            console.error('Auto-paste failed:', err);
+          }
         }
       });
       unlistens.push(uFinalized);

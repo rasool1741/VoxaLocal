@@ -1,4 +1,4 @@
-use crate::system::foreground_window::restore_saved_foreground_window;
+use crate::system::foreground_window::{get_saved_foreground_window, restore_saved_foreground_window};
 use std::thread;
 use std::time::Duration;
 
@@ -17,7 +17,24 @@ pub fn paste_text_to_active_app(text: &str) -> Result<(), String> {
     // Restore focus to target window
     restore_saved_foreground_window();
 
-    // Brief delay to allow the operating system window manager to switch focus
+    // Wait until the target window actually regains foreground focus (up to ~300 ms),
+    // otherwise the synthetic Ctrl+V could land in the wrong window.
+    #[cfg(windows)]
+    {
+        use windows_sys::Win32::UI::WindowsAndMessaging::GetForegroundWindow;
+        if let Some(target) = get_saved_foreground_window() {
+            for _ in 0..20 {
+                let current = unsafe { GetForegroundWindow() } as isize;
+                if current == target {
+                    break;
+                }
+                thread::sleep(Duration::from_millis(15));
+            }
+        } else {
+            thread::sleep(Duration::from_millis(60));
+        }
+    }
+    #[cfg(not(windows))]
     thread::sleep(Duration::from_millis(60));
 
     // Send synthetic Ctrl+V paste keystrokes
